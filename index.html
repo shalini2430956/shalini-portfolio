@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalini Yadav | Portfolio</title>
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --dark: #111827;
+    --light: #f9fafb;
+    --text: #374151;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--text);
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+nav h2 {
+    color: var(--primary);
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--dark);
+}
+
+.hero p {
+    margin: 15px 0;
+    font-size: 1.2rem;
+    color: #6b7280;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #4338ca;
+}
+
+/* SECTION */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: var(--dark);
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+/* SKILLS */
+.skills span {
+    display: inline-block;
+    background: #eef2ff;
+    color: var(--primary);
+    padding: 8px 14px;
+    margin: 6px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* PROJECTS */
+.project {
+    margin-bottom: 20px;
+}
+
+.project h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+/* CONTACT */
+.contact p {
+    margin: 6px 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--dark);
+    color: #9ca3af;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav div {
+        margin-top: 10px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <h2>Shalini</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Shalini Yadav</h1>
+    <p>BCA Student | Aspiring Web Developer</p>
+    <a href="#" class="btn">Download Resume</a>
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+        I am a BCA student at PSIT College with a strong interest in web development.
+        I specialize in creating clean, responsive, and user-friendly interfaces.
+        I am continuously improving my technical and problem-solving skills to build efficient digital solutions.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="card skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript (Basic)</span>
+        <span>MS Excel</span>
+        <span>Communication</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+        <div class="project">
+            <h3>Portfolio Website</h3>
+            <p>Designed and developed a responsive personal portfolio using HTML and CSS.</p>
+        </div>
+
+        <div class="project">
+            <h3>Landing Page Design</h3>
+            <p>Created a modern UI landing page focusing on clean design and responsiveness.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card contact">
+        <p>Email: shaliniyadav@email.com</p>
+        <p>Phone: +91-XXXXXXXXXX</p>
+        <p>Location: Uttar Pradesh, India</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Shalini Yadav</p>
+</footer>
+
+</body>
+</html>
