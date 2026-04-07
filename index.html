@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shalini Yadav | Portfolio</title>
+<title>Shalini Yadav | Web Developer Portfolio</title>
 
 <style>
 :root {
@@ -11,6 +11,7 @@
     --dark: #111827;
     --light: #f9fafb;
     --text: #374151;
+    --accent: #c7d2fe;
 }
 
 * {
@@ -20,102 +21,155 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: var(--light);
     color: var(--text);
+    line-height: 1.6;
 }
 
-/* NAVBAR */
+/* ---------- NAVBAR ---------- */
 nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     display: flex;
     justify-content: space-between;
     padding: 18px 60px;
     background: white;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    z-index: 1000;
 }
 
 nav h2 {
     color: var(--primary);
+    transition: transform 0.3s ease;
 }
 
+nav h2:hover { transform: scale(1.05); }
+
 nav a {
-    margin-left: 25px;
+    margin-left: 30px;
     text-decoration: none;
     color: var(--text);
     font-weight: 500;
+    position: relative;
 }
 
-nav a:hover {
-    color: var(--primary);
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background-color: var(--primary);
+    left: 0;
+    bottom: -4px;
+    transition: width 0.3s;
 }
 
-/* HERO */
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ---------- HERO ---------- */
 .hero {
     text-align: center;
-    padding: 100px 20px;
+    padding: 140px 20px 100px;
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+    animation: fadeIn 1s ease;
 }
 
 .hero h1 {
     font-size: 3rem;
     color: var(--dark);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
 .hero p {
-    margin: 15px 0;
     font-size: 1.2rem;
     color: #6b7280;
 }
 
 .btn {
     display: inline-block;
-    margin-top: 20px;
-    padding: 12px 24px;
+    margin-top: 25px;
+    padding: 12px 28px;
     background: var(--primary);
     color: white;
     border-radius: 6px;
     text-decoration: none;
+    transition: transform 0.3s, background 0.3s;
 }
 
 .btn:hover {
     background: #4338ca;
+    transform: scale(1.05);
 }
 
-/* SECTION */
+/* ---------- SECTION ---------- */
 section {
-    padding: 60px 20px;
+    padding: 80px 20px;
     max-width: 1000px;
     margin: auto;
 }
 
 h2 {
-    margin-bottom: 20px;
-    font-size: 1.8rem;
+    margin-bottom: 25px;
+    font-size: 1.9rem;
     color: var(--dark);
+    position: relative;
 }
 
-/* CARD */
+h2::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
+
 .card {
     background: white;
     padding: 30px;
     border-radius: 10px;
     margin-bottom: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* SKILLS */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* ---------- SKILLS ---------- */
 .skills span {
     display: inline-block;
     background: #eef2ff;
     color: var(--primary);
-    padding: 8px 14px;
-    margin: 6px;
+    padding: 10px 16px;
+    margin: 8px;
     border-radius: 20px;
     font-size: 14px;
+    transition: transform 0.3s, background 0.3s;
 }
 
-/* PROJECTS */
+.skills span:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ---------- PROJECTS ---------- */
 .project {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .project h3 {
@@ -123,25 +177,69 @@ h2 {
     margin-bottom: 5px;
 }
 
-/* CONTACT */
+.project p {
+    color: #6b7280;
+}
+
+/* ---------- CONTACT ---------- */
 .contact p {
     margin: 6px 0;
 }
 
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 20px;
-    background: var(--dark);
-    color: #9ca3af;
-    margin-top: 40px;
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
 }
 
-/* RESPONSIVE */
+input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    margin-bottom: 10px;
+    font-size: 15px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+button {
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: var(--dark);
+    color: #9ca3af;
+    margin-top: 60px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
+
+/* ---------- RESPONSIVE ---------- */
 @media(max-width: 768px) {
     nav {
         flex-direction: column;
-        text-align: center;
+        align-items: center;
     }
 
     nav div {
@@ -149,7 +247,15 @@ footer {
     }
 
     .hero h1 {
-        font-size: 2.2rem;
+        font-size: 2.3rem;
+    }
+
+    section {
+        padding: 60px 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
     }
 }
 </style>
@@ -158,6 +264,7 @@ footer {
 
 <body>
 
+<!-- NAVBAR -->
 <nav>
     <h2>Shalini</h2>
     <div>
@@ -168,60 +275,108 @@ footer {
     </div>
 </nav>
 
+<!-- HERO -->
 <div class="hero">
     <h1>Shalini Yadav</h1>
-    <p>BCA Student | Aspiring Web Developer</p>
-    <a href="#" class="btn">Download Resume</a>
+    <p>BCA Student • Aspiring Web Developer</p>
+    <a href="./resume.pdf" class="btn" download>Download Resume</a>
 </div>
 
+<!-- ABOUT -->
 <section id="about">
     <h2>About Me</h2>
     <div class="card">
         <p>
-        I am a BCA student at PSIT College with a strong interest in web development.
-        I specialize in creating clean, responsive, and user-friendly interfaces.
-        I am continuously improving my technical and problem-solving skills to build efficient digital solutions.
+        I am a passionate BCA student at PSIT College of Higher Education, specializing in <strong>front-end web development</strong>. 
+        I love transforming creative ideas into interactive digital experiences.
+        My goal is to work with innovative companies where I can continue to learn and contribute through modern, responsive, and user-centric web interfaces.
         </p>
     </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
     <h2>Skills</h2>
     <div class="card skills">
+        <span>C++</span>
+        <span>Core Java(OOPs)</span>
+        <span>Python</span>
         <span>HTML</span>
         <span>CSS</span>
         <span>JavaScript (Basic)</span>
-        <span>MS Excel</span>
-        <span>Communication</span>
+       
     </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
     <h2>Projects</h2>
     <div class="card">
+
         <div class="project">
-            <h3>Portfolio Website</h3>
-            <p>Designed and developed a responsive personal portfolio using HTML and CSS.</p>
+            <h3>🔹 Personal Portfolio Website</h3>
+            <p>
+                Developed a fully responsive and modern portfolio website using 
+                <strong>HTML, CSS, and JavaScript</strong> to showcase projects and skills.
+                Implemented smooth scrolling, animations, and mobile-friendly design.
+            </p>
+            <p><strong>Key Features:</strong> Responsive UI, Clean Design, Resume Download</p>
         </div>
 
         <div class="project">
-            <h3>Landing Page Design</h3>
-            <p>Created a modern UI landing page focusing on clean design and responsiveness.</p>
+            <h3>🔹 NutriScan – Calorie & Nutrition Tracker</h3>
+            <p>
+                Built an interactive nutrition tracking web application with features like 
+                <strong>food search, calorie tracking, and AI-based food scanning</strong>.
+                Integrated local storage for saving daily logs.
+            </p>
+            <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
         </div>
+
+        <div class="project">
+            <h3>🔹 Modern Landing Page</h3>
+            <p>
+                Designed a professional landing page with clean UI/UX principles, 
+                focusing on layout, typography, and responsiveness.
+            </p>
+            <p><strong>Highlights:</strong> Flexbox, Grid, Mobile-first Design</p>
+        </div>
+
     </div>
 </section>
 
 <section id="contact">
     <h2>Contact</h2>
     <div class="card contact">
-        <p>Email: shaliniyadav@email.com</p>
-        <p>Phone: +91-XXXXXXXXXX</p>
-        <p>Location: Uttar Pradesh, India</p>
+
+        <p><strong>Email:</strong> 
+        <a href="mailto:shalini2430956@gmail.com">shalini2430956@gmail.com</a></p>
+
+        <p><strong>Phone:</strong> +91-7307935857</p>
+
+        <p><strong>Location:</strong> Kanpur,Uttar Pradesh</p>
+
+        <p><strong>LinkedIn:</strong> 
+        <a href="#" target="_blank">https://www.linkedin.com/in/shalini-yadav-0b2b03316/</a></p>
+
+        <p><strong>GitHub:</strong> 
+        <a href="#" target="_blank">https://github.com/shalini2430956</a></p>
+
+        <p style="margin-top:10px;">
+            💼 <strong>Open to:</strong> Internships, Entry-Level Web Developer Roles
+        </p>
+
+        <a href="./resume.pdf" class="btn" download style="margin-top:15px;">
+            📄 Download Resume
+        </a>
+
+        <hr style="margin:20px 0;">
+
+
     </div>
 </section>
-
 <footer>
-    <p>© 2026 Shalini Yadav</p>
+    <p>© 2026 Shalini Yadav | Built with 💜 using HTML & CSS</p>
 </footer>
 
 </body>
